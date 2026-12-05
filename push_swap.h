@@ -6,15 +6,17 @@
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/05 11:35:32 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/05 12:54:55 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PUSHS_SWAP_H
+#ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
 # include <stdio.h>
 # include <unistd.h>
+# include <limits.h>
+# include "libft/libft.h"
 
 typedef struct s_stack_node
 {

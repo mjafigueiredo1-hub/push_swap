@@ -6,27 +6,34 @@
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:34:07 by castro            #+#    #+#             */
-/*   Updated: 2026/12/05 11:28:15 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/05 14:33:48 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+static	void	msg_error(void)
+{
+	write(2, "Error\n", 6);
+}
+
 int	main(int argc, char **argv)
 {
+	t_state	state;
+	int		start_index;
+
 	if (argc < 2)
 		return (0);
-
-	t_state	state;
-	int		result;
-	result = 0;
-
-	result = parse_flags(argv, &state);
-	if (result == -1)
+	start_index = parse_flags(argv, &state);
+	if (start_index == -1)
 	{
-		write(2, "Error\n", 6);
+		msg_error();
 		return (1);
 	}
-	printf("%i\n", result);
+	if (ft_parsing(argc, argv, start_index) == 1)
+	{
+		msg_error();
+		return (1);
+	}
 	return (0);
 }
