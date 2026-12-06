@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
+/*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/05 15:00:58 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/06 13:48:27 by damuniz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,8 +80,10 @@ typedef struct s_state
 	double			disorder; /*computed before stacks are changed*/
 }	t_state;
 
-int		parse_flags(char **argv, t_state *state);
-int		ft_parsing(int argc, char **argv, int start_index);
-void	stack_init(t_stack_specs *stack);
+int				parse_flags(char **argv, t_state *state);
+int				ft_parsing(int argc, char **argv, int start_index, t_stack_specs *stack);
+void			stack_init(t_stack_specs *stack);
+t_stack_node	*stack_new_node(int value);
+void			stack_add_front(t_stack_specs *stack, t_stack_node *node);
 
 #endif

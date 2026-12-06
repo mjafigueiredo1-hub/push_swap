@@ -6,7 +6,7 @@
 /*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:34:07 by castro            #+#    #+#             */
-/*   Updated: 2026/12/06 11:28:59 by damuniz          ###   ########.fr       */
+/*   Updated: 2026/12/06 13:54:31 by damuniz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	main(int argc, char **argv)
 		msg_error();
 		return (1);
 	}
-	if (ft_parsing(argc, argv, start_index) == 1)
+	if (ft_parsing(argc, argv, start_index, &state.a) == 1)
 	{
 		msg_error();
 		return (1);
