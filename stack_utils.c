@@ -6,7 +6,7 @@
 /*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:36:15 by damuniz           #+#    #+#             */
-/*   Updated: 2026/12/06 13:44:18 by damuniz          ###   ########.fr       */
+/*   Updated: 2026/12/06 14:01:46 by damuniz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,6 @@ void	stack_add_front(t_stack_specs *stack, t_stack_node *node)
 		stack->top->previous = node;
 		stack->bottom->next = node;
 		stack->top = node;
-		stack->size += 1;	
+		stack->size += 1;
 	}
 }

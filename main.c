@@ -6,7 +6,7 @@
 /*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:34:07 by castro            #+#    #+#             */
-/*   Updated: 2026/12/06 13:54:31 by damuniz          ###   ########.fr       */
+/*   Updated: 2026/12/06 14:11:36 by damuniz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,5 +37,16 @@ int	main(int argc, char **argv)
 		msg_error();
 		return (1);
 	}
-	return (0);
+	
+	t_stack_node *node;
+	if (state.a.top)
+	{
+		node = state.a.top;
+		do
+		{
+			printf("%d\n", node->value);
+			node = node->next;
+		}
+		while (node != state.a.top);
+	}
 }
