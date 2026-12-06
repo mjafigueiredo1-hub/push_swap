@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
+/*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:34:07 by castro            #+#    #+#             */
-/*   Updated: 2026/12/05 14:33:48 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/06 11:28:59 by damuniz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,8 @@ int	main(int argc, char **argv)
 	t_state	state;
 	int		start_index;
 
+	stack_init(&state.a);
+	stack_init(&state.b);
 	if (argc < 2)
 		return (0);
 	start_index = parse_flags(argv, &state);
