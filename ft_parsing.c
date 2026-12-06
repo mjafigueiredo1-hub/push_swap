@@ -6,7 +6,7 @@
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:34:09 by castro            #+#    #+#             */
-/*   Updated: 2026/12/05 14:15:13 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/05 14:56:07 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ static int	is_valid_number(char *arg)
 int	ft_parsing(int argc, char **argv, int start_index)
 {
 	int		i;
-	int	result;
+	int		result;
 
 	i = 0;
 	while (start_index + i < argc)
