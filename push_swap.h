@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/05 15:00:58 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/06 14:18:45 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,5 +83,6 @@ typedef struct s_state
 int		parse_flags(char **argv, t_state *state);
 int		ft_parsing(int argc, char **argv, int start_index);
 void	stack_init(t_stack_specs *stack);
+void 	assign_ranks(t_stack_specs *a);
 
 #endif
