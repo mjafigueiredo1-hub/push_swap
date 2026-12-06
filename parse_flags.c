@@ -6,7 +6,7 @@
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 10:18:30 by castro            #+#    #+#             */
-/*   Updated: 2026/12/05 11:17:42 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/05 14:55:50 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static int	ft_strcmp(const char *s1, const char *s2)
 	return (s1[i] - s2[i]);
 }
 
-static int set_strategy(char *flag, t_state *state)
+static int	set_strategy(char *flag, t_state *state)
 {
 	if (ft_strcmp(flag, "--simple") == 0)
 		state->requested = SIMPLE;
@@ -57,9 +57,9 @@ int	parse_flags(char **argv, t_state *state)
 {
 	int	i;
 	int	flag_found;
+
 	state->requested = ADAPTIVE;
 	state->is_bench_sel = 0;
-
 	flag_found = 0;
 	i = 1;
 	while (argv[i] && is_flag(argv[i]))
