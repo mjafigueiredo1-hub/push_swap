@@ -6,7 +6,7 @@
 /*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/06 13:48:27 by damuniz          ###   ########.fr       */
+/*   Updated: 2026/12/06 15:18:01 by damuniz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,5 +85,6 @@ int				ft_parsing(int argc, char **argv, int start_index, t_stack_specs *stack);
 void			stack_init(t_stack_specs *stack);
 t_stack_node	*stack_new_node(int value);
 void			stack_add_front(t_stack_specs *stack, t_stack_node *node);
+void 			assign_ranks(t_stack_specs *a);
 
 #endif

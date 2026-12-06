@@ -6,7 +6,7 @@
 /*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:34:07 by castro            #+#    #+#             */
-/*   Updated: 2026/12/06 14:11:36 by damuniz          ###   ########.fr       */
+/*   Updated: 2026/12/06 14:16:31 by damuniz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int	main(int argc, char **argv)
 		node = state.a.top;
 		do
 		{
-			printf("%d\n", node->value);
+			printf("%d ", node->value);
 			node = node->next;
 		}
 		while (node != state.a.top);
