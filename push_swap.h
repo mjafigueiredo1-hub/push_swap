@@ -80,9 +80,11 @@ typedef struct s_state
 	double			disorder; /*computed before stacks are changed*/
 }	t_state;
 
-int		parse_flags(char **argv, t_state *state);
-int		ft_parsing(int argc, char **argv, int start_index);
-void	stack_init(t_stack_specs *stack);
-void 	assign_ranks(t_stack_specs *a);
+int				parse_flags(char **argv, t_state *state);
+int				ft_parsing(int argc, char **argv, int start_index, t_stack_specs *stack);
+void			stack_init(t_stack_specs *stack);
+t_stack_node	*stack_new_node(int value);
+void			stack_add_front(t_stack_specs *stack, t_stack_node *node);
+void 			assign_ranks(t_stack_specs *a);
 
 #endif

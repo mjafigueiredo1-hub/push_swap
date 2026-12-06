@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_parsing.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
+/*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:34:09 by castro            #+#    #+#             */
-/*   Updated: 2026/12/05 14:56:07 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/06 13:52:25 by damuniz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,20 +67,24 @@ static int	is_valid_number(char *arg)
 	return (0);
 }
 
-int	ft_parsing(int argc, char **argv, int start_index)
+int	ft_parsing(int argc, char **argv, int start_index, t_stack_specs *stack)
 {
-	int		i;
-	int		result;
+	int				i;
+	int				result;
+	t_stack_node	*node;
 
-	i = 0;
-	while (start_index + i < argc)
+	i = argc - start_index - 1;
+	while (i >= 0)
 	{
 		if (is_valid_number(argv[start_index + i]))
 			return (1);
 		if (ft_atol(argv[start_index + i], &result) == 1)
 			return (1);
-		printf("%d\n", result);
-		i++;
+		node = stack_new_node(result);
+		if (!node)
+			return (1);
+		stack_add_front(stack, node);
+		i--;
 	}
 	return (0);
 }
