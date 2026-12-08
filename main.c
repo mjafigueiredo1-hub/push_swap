@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:34:07 by castro            #+#    #+#             */
-/*   Updated: 2026/12/06 14:16:31 by damuniz          ###   ########.fr       */
+/*   Updated: 2026/12/08 11:53:29 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,9 @@ static	void	msg_error(void)
 
 int	main(int argc, char **argv)
 {
-	t_state	state;
-	int		start_index;
+	t_state			state;
+	t_stack_node	*node;
+	int				start_index;
 
 	stack_init(&state.a);
 	stack_init(&state.b);
@@ -37,8 +38,8 @@ int	main(int argc, char **argv)
 		msg_error();
 		return (1);
 	}
-	
-	t_stack_node *node;
+	assign_ranks(&state.a);
+	calculate_disorder(&state.a, &state);
 	if (state.a.top)
 	{
 		node = state.a.top;
@@ -49,4 +50,17 @@ int	main(int argc, char **argv)
 		}
 		while (node != state.a.top);
 	}
+	printf("\n");
+	if (state.a.top)
+	{
+		node = state.a.top;
+		do
+		{
+			printf("%d ", node->rank);
+			node = node->next;
+		}
+		while (node != state.a.top);
+		printf("\n");
+	}
+	printf("state.disorder: %f \n", state.disorder);
 }
