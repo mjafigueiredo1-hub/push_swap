@@ -6,7 +6,7 @@
 /*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/06 14:18:45 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/08 22:38:13 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,5 +86,18 @@ void			stack_init(t_stack_specs *stack);
 t_stack_node	*stack_new_node(int value);
 void			stack_add_front(t_stack_specs *stack, t_stack_node *node);
 void 			assign_ranks(t_stack_specs *a);
+void			push_op(t_stack_specs *from, t_stack_specs *to);
+void			rotate_op(t_stack_specs *s);
+void			reverse_op(t_stack_specs *s);
+void			swap_op(t_stack_specs *s);
+t_stack_node	*pop_top(t_stack_specs *s);
+t_stack_node	*pop_bottom(t_stack_specs *s);
+void			add_top(t_stack_specs *s, t_stack_node *node);
+void			add_bottom(t_stack_specs *s, t_stack_node *node);
+void			apply_op(t_state *state, t_operation op);
+int				op_track_add(t_state *state, t_operation op);
+void			op_track_flush(t_state *state);
+void			op_track_clear(t_state *state);
+char			*convert_op_name(t_operation op);
 
 #endif
