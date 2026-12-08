@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/06 14:18:45 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:32:25 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,6 @@ int				ft_parsing(int argc, char **argv, int start_index, t_stack_specs *stack);
 void			stack_init(t_stack_specs *stack);
 t_stack_node	*stack_new_node(int value);
 void			stack_add_front(t_stack_specs *stack, t_stack_node *node);
-void 			assign_ranks(t_stack_specs *a);
-
+void			assign_ranks(t_stack_specs *a);
+void			calculate_disorder(t_stack_specs *stack, t_state *state);
 #endif
