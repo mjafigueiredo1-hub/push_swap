@@ -6,7 +6,7 @@
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:36:15 by damuniz           #+#    #+#             */
-/*   Updated: 2026/12/06 16:47:45 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/08 21:20:53 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,25 @@ void	stack_add_front(t_stack_specs *stack, t_stack_node *node)
 		stack->top->previous = node;
 		stack->bottom->next = node;
 		stack->top = node;
+		stack->size += 1;
+	}
+}
+
+void	stack_add_back(t_stack_specs *stack, t_stack_node *node)
+{
+	if (stack->top == NULL)
+	{
+		stack->top = node;
+		stack->bottom = node;
+		stack->size = 1;
+	}
+	else
+	{
+		node->next = stack->top;
+		node->previous = stack->bottom;
+		stack->top->previous = node;
+		stack->bottom->next = node;
+		stack->bottom = node;
 		stack->size += 1;
 	}
 }
