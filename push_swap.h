@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
 /*   Updated: 2026/12/08 22:38:13 by mde-alme         ###   ########.fr       */
@@ -100,4 +100,8 @@ void			op_track_flush(t_state *state);
 void			op_track_clear(t_state *state);
 char			*convert_op_name(t_operation op);
 
+void			stack_add_back(t_stack_specs *stack, t_stack_node *node);
+void			assign_ranks(t_stack_specs *a);
+void			calculate_disorder(t_stack_specs *stack, t_state *state);
+int				parse_input(char *arg, t_stack_specs *stack);
 #endif
