@@ -6,7 +6,7 @@
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:48:14 by castro            #+#    #+#             */
-/*   Updated: 2026/12/08 21:47:26 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/10 11:29:36 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ int	parse_input(char *arg, t_stack_specs *stack)
 		node = stack_new_node(n);
 		if (!node)
 			return (free_split(split), 1);
-		stack_add_back(stack, node);
+		add_bottom(stack, node);
 		i++;
 	}
 	free_split(split);

@@ -6,7 +6,7 @@
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/08 22:38:13 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/10 11:46:36 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,6 @@ int				parse_flags(char **argv, t_state *state);
 int				ft_parsing(int argc, char **argv, int start_index, t_stack_specs *stack);
 void			stack_init(t_stack_specs *stack);
 t_stack_node	*stack_new_node(int value);
-void			stack_add_front(t_stack_specs *stack, t_stack_node *node);
 void 			assign_ranks(t_stack_specs *a);
 void			push_op(t_stack_specs *from, t_stack_specs *to);
 void			rotate_op(t_stack_specs *s);
@@ -99,9 +98,10 @@ int				op_track_add(t_state *state, t_operation op);
 void			op_track_flush(t_state *state);
 void			op_track_clear(t_state *state);
 char			*convert_op_name(t_operation op);
-
-void			stack_add_back(t_stack_specs *stack, t_stack_node *node);
 void			assign_ranks(t_stack_specs *a);
 void			calculate_disorder(t_stack_specs *stack, t_state *state);
 int				parse_input(char *arg, t_stack_specs *stack);
+
+// Funções para imprimir testes
+void	print_state(t_state *state);
 #endif
