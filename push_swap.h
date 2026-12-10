@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/10 11:46:36 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/10 19:07:50 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stdio.h>
 # include <unistd.h>
 # include <limits.h>
+# include <stdlib.h>
 # include "libft/libft.h"
 
 typedef struct s_stack_node
@@ -81,7 +82,8 @@ typedef struct s_state
 }	t_state;
 
 int				parse_flags(char **argv, t_state *state);
-int				ft_parsing(int argc, char **argv, int start_index, t_stack_specs *stack);
+int				ft_parsing(int argc, char **argv,
+					int start_index, t_stack_specs *stack);
 void			stack_init(t_stack_specs *stack);
 t_stack_node	*stack_new_node(int value);
 void 			assign_ranks(t_stack_specs *a);
@@ -93,12 +95,13 @@ t_stack_node	*pop_top(t_stack_specs *s);
 t_stack_node	*pop_bottom(t_stack_specs *s);
 void			add_top(t_stack_specs *s, t_stack_node *node);
 void			add_bottom(t_stack_specs *s, t_stack_node *node);
+void			perform_op(t_state *state, t_operation op);
 void			apply_op(t_state *state, t_operation op);
 int				op_track_add(t_state *state, t_operation op);
 void			op_track_flush(t_state *state);
 void			op_track_clear(t_state *state);
 char			*convert_op_name(t_operation op);
-void			assign_ranks(t_stack_specs *a);
+void			state_clear(t_state *state);
 void			calculate_disorder(t_stack_specs *stack, t_state *state);
 int				parse_input(char *arg, t_stack_specs *stack);
 
