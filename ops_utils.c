@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ops_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 19:45:52 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/08 22:22:44 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:08:10 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,21 +15,21 @@
 void	apply_op(t_state *state, t_operation op)
 {
 	if (op == SA || op == SS)
-		swap_op(state->a);
+		swap_op(&state->a);
 	if (op == SB || op == SS)
-		swap_op(state->b);
+		swap_op(&state->b);
 	if (op == PA)
-		push_op(state->b, state->a);
+		push_op(&state->b, &state->a);
 	if (op == PB)
-		push_op(state->a, state->b);
+		push_op(&state->a, &state->b);
 	if (op == RA || op == RR)
-		rotate_op(state->a);
+		rotate_op(&state->a);
 	if (op == RB || op == RR)
-		rotate_op(state->b);
+		rotate_op(&state->b);
 	if (op == RRA || op == RRR)
-		reverse_op(state->a);
+		reverse_op(&state->a);
 	if (op == RRB || op == RRR)
-		reverse_op(state->b);
+		reverse_op(&state->b);
 }
 
 int	op_track_add(t_state *state, t_operation op)
