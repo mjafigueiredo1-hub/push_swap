@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   ops_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 19:45:52 by mde-alme          #+#    #+#             */
 /*   Updated: 2026/12/10 18:58:30 by mde-alme         ###   ########.fr       */

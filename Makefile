@@ -6,7 +6,7 @@
 #    By: castro <castro@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/06 16:20:55 by castro            #+#    #+#              #
-#    Updated: 2026/12/08 21:41:27 by castro           ###   ########.fr        #
+#    Updated: 2026/12/10 11:38:56 by castro           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,7 +27,11 @@ SRCS = main.c \
 	stack_utils.c \
 	assign_ranks.c \
 	metrics.c \
-	parse_input.c
+	parse_input.c \
+	ops_base.c \
+	ops_helpers.c \
+	ops_utils.c \
+	stack_print.c \
 
 OBJS = $(SRCS:.c=.o)
 

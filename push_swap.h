@@ -86,8 +86,7 @@ int				ft_parsing(int argc, char **argv,
 					int start_index, t_stack_specs *stack);
 void			stack_init(t_stack_specs *stack);
 t_stack_node	*stack_new_node(int value);
-void			stack_add_front(t_stack_specs *stack, t_stack_node *node);
-void			assign_ranks(t_stack_specs *a);
+void 			assign_ranks(t_stack_specs *a);
 void			push_op(t_stack_specs *from, t_stack_specs *to);
 void			rotate_op(t_stack_specs *s);
 void			reverse_op(t_stack_specs *s);
@@ -103,8 +102,9 @@ void			op_track_flush(t_state *state);
 void			op_track_clear(t_state *state);
 char			*convert_op_name(t_operation op);
 void			state_clear(t_state *state);
-void			stack_add_back(t_stack_specs *stack, t_stack_node *node);
 void			calculate_disorder(t_stack_specs *stack, t_state *state);
 int				parse_input(char *arg, t_stack_specs *stack);
 
+// Funções para imprimir testes
+void	print_state(t_state *state);
 #endif
