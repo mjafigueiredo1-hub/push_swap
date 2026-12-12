@@ -6,7 +6,7 @@
 /*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/10 19:07:50 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/12 23:24:39 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,10 @@ char			*convert_op_name(t_operation op);
 void			state_clear(t_state *state);
 void			calculate_disorder(t_stack_specs *stack, t_state *state);
 int				parse_input(char *arg, t_stack_specs *stack);
+int				is_sorted(t_state *state);
+int				max_bits(int size);
+void			bit_i_pass(t_state *state, int bit_i);
+void			lsd_radix_sort(t_state *state);
 
 // Funções para imprimir testes
 void	print_state(t_state *state);
