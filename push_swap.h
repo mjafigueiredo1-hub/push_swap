@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/13 11:44:44 by damuniz          ###   ########.fr       */
+/*   Updated: 2026/12/13 16:32:37 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,6 +108,7 @@ int				max_bits(int size);
 void			bit_i_pass(t_state *state, int bit_i);
 void			lsd_radix_sort(t_state *state);
 void			stack_clear(t_stack_specs *stack);
+void			bench(t_state *stack);
 
 // Funções para imprimir testes
 void	print_state(t_state *state);

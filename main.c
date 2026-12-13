@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:34:07 by castro            #+#    #+#             */
-/*   Updated: 2026/12/13 11:44:31 by damuniz          ###   ########.fr       */
+/*   Updated: 2026/12/13 17:40:37 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,7 @@ int	main(int argc, char **argv)
 		return (0);
 	start_index = parse_flags(argv, &state);
 	if (start_index == -1)
-	{
 		return (1);
-	}
 	if (ft_parsing(argc, argv, start_index, &state.a) == 1)
 	{
 		state_clear(&state);
@@ -40,10 +38,11 @@ int	main(int argc, char **argv)
 	}
 	assign_ranks(&state.a);
 	calculate_disorder(&state.a, &state);
-	//apply_op(&state, PB);
 	lsd_radix_sort(&state);
-	op_track_flush(&state);
+	if (state.is_bench_sel == 0)
+		op_track_flush(&state);
+	else
+		bench(&state);
 	state_clear(&state);
-	//print_state(&state);
 	return (0);
 }
