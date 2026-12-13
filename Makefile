@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: castro <castro@student.42.fr>              +#+  +:+       +#+         #
+#    By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/06 16:20:55 by castro            #+#    #+#              #
-#    Updated: 2026/12/10 11:38:56 by castro           ###   ########.fr        #
+#    Updated: 2026/12/13 11:59:43 by damuniz          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,7 +23,6 @@ LIBFT = $(LIBFT_DIR)/libft.a
 SRCS = main.c \
 	parse_flags.c \
 	ft_parsing.c \
-	stack_init.c \
 	stack_utils.c \
 	assign_ranks.c \
 	metrics.c \
@@ -32,6 +31,9 @@ SRCS = main.c \
 	ops_helpers.c \
 	ops_utils.c \
 	stack_print.c \
+	perform_op.c \
+	complex_strategy.c \
+	bench.c
 
 OBJS = $(SRCS:.c=.o)
 
