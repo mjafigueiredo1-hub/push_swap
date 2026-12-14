@@ -1,20 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_init.c                                       :+:      :+:    :+:   */
+/*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
+/*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 14:47:57 by castro            #+#    #+#             */
-/*   Updated: 2026/12/06 16:44:48 by castro           ###   ########.fr       */
+/*   Created: 2026/12/13 11:59:33 by damuniz           #+#    #+#             */
+/*   Updated: 2026/12/13 12:05:32 by damuniz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	stack_init(t_stack_specs *stack)
+void	bench(t_state *stack)
 {
-	stack->top = NULL;
-	stack->bottom = NULL;
-	stack->size = 0;
+	
 }

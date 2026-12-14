@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/12 23:24:39 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/13 11:44:44 by damuniz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stdio.h>
 # include <unistd.h>
 # include <limits.h>
 # include <stdlib.h>
@@ -108,6 +107,7 @@ int				is_sorted(t_state *state);
 int				max_bits(int size);
 void			bit_i_pass(t_state *state, int bit_i);
 void			lsd_radix_sort(t_state *state);
+void			stack_clear(t_stack_specs *stack);
 
 // Funções para imprimir testes
 void	print_state(t_state *state);

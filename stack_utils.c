@@ -3,14 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
+/*   By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:36:15 by damuniz           #+#    #+#             */
-/*   Updated: 2026/12/10 11:29:57 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/13 11:42:58 by damuniz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	stack_init(t_stack_specs *stack)
+{
+	stack->top = NULL;
+	stack->bottom = NULL;
+	stack->size = 0;
+}
 
 t_stack_node	*stack_new_node(int value)
 {
