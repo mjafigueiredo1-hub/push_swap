@@ -5,10 +5,11 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/19 10:26:37 by castro           ###   ########.fr       */
+/*   Created: Invalid date        by                   #+#    #+#             */
+/*   Updated: 2026/12/19 11:36:27 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
@@ -107,7 +108,7 @@ int				is_sorted(t_state *state);
 int				max_bits(int size);
 void			bit_i_pass(t_state *state, int bit_i);
 void			lsd_radix_sort(t_state *state);
-void			bench(t_state *stack);
+void			stack_clear(t_stack_specs *stack);
 
 // Funções para imprimir testes
 void	print_state(t_state *state);
