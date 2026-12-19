@@ -6,7 +6,7 @@
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:34:09 by castro            #+#    #+#             */
-/*   Updated: 2026/12/09 08:39:07 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/19 12:49:38 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static int	has_duplicate(t_stack_specs *stack)
 	while (current != stack->bottom)
 	{
 		compare = current->next;
-		while(compare != stack->bottom->next)
+		while (compare != stack->bottom->next)
 		{
 			if (compare->value == current->value)
 				return (1);
