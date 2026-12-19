@@ -6,30 +6,11 @@
 /*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:50:59 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/12 23:22:24 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/19 09:51:48 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-int	is_sorted(t_state *state)
-{
-	int				i;
-	t_stack_node	*current;
-
-	if (!state || state->b.size != 0)
-		return (0);
-	i = 0;
-	current = state->a.top;
-	while (i < state->a.size - 1)
-	{
-		if (current->next->rank != current->rank + 1)
-			return (0);
-		current = current->next;
-		i++;
-	}
-	return (1);
-}
 
 int	max_bits(int size)
 {
@@ -71,6 +52,7 @@ void	lsd_radix_sort(t_state *state)
 
 	if (!state)
 		return ;
+	state->used = COMPLEX;
 	max_rank_bits = max_bits(state->a.size);
 	bit_i = 0;
 	while (bit_i < max_rank_bits)
