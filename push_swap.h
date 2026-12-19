@@ -5,11 +5,10 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2026/12/19 11:36:27 by castro           ###   ########.fr       */
+/*   Created: 2026/12/19 12:46:02 by castro            #+#    #+#             */
+/*   Updated: 2026/12/19 12:46:46 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
@@ -86,7 +85,7 @@ int				ft_parsing(int argc, char **argv,
 					int start_index, t_stack_specs *stack);
 void			stack_init(t_stack_specs *stack);
 t_stack_node	*stack_new_node(int value);
-void 			assign_ranks(t_stack_specs *a);
+void			assign_ranks(t_stack_specs *a);
 void			push_op(t_stack_specs *from, t_stack_specs *to);
 void			rotate_op(t_stack_specs *s);
 void			reverse_op(t_stack_specs *s);
@@ -107,9 +106,17 @@ int				parse_input(char *arg, t_stack_specs *stack);
 int				is_sorted(t_state *state);
 int				max_bits(int size);
 void			bit_i_pass(t_state *state, int bit_i);
+
+void			bench(t_state *stack);
+
+/* Strategy functions */
 void			lsd_radix_sort(t_state *state);
-void			stack_clear(t_stack_specs *stack);
+void			chunk_sort(t_state *state);
+void			selection_sort(t_state *state);
+int				find_rank_pos(t_stack_specs *stack, int rank);
+void			adaptive_strategy(t_state *state);
+int				is_sorted(t_state *state);
 
 // Funções para imprimir testes
-void	print_state(t_state *state);
+void			print_state(t_state *state);
 #endif

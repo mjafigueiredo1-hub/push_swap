@@ -6,7 +6,7 @@
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:53:49 by castro            #+#    #+#             */
-/*   Updated: 2026/12/08 12:09:11 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/19 12:48:50 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void	calculate_disorder(t_stack_specs *stack, t_state *state)
 		state->disorder = 0.0;
 		return ;
 	}
-	total_pairs = ((stack->size * (stack->size - 1))/2);
+	total_pairs = ((stack->size * (stack->size - 1)) / 2);
 	desordered_pairs = count_desordered_pairs(stack);
 	state->disorder = ((double)desordered_pairs / total_pairs);
 }

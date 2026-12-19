@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   simple_strategy.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 23:39:59 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/19 09:53:37 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/19 12:06:49 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	put_rank_a_top(t_state *state, int rank_pos)
+static void	put_rank_a_top(t_state *state, int rank_pos)
 {
 	int	i;
 
@@ -44,7 +44,7 @@ void	selection_sort(t_state *state)
 	while (!is_sorted(state))
 	{
 		rank = state->b.size;
-		rank_pos = find_rank_pos(state->a, rank);
+		rank_pos = find_rank_pos(&state->a, rank);
 		put_rank_a_top(state, rank_pos);
 		perform_op(state, PB);
 	}

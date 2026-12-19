@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: damuniz <damuniz@student.42.fr>            +#+  +:+       +#+         #
+#    By: castro <castro@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/06 16:20:55 by castro            #+#    #+#              #
-#    Updated: 2026/12/13 11:59:43 by damuniz          ###   ########.fr        #
+#    Updated: 2026/12/19 11:42:49 by castro           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,11 @@ SRCS = main.c \
 	stack_print.c \
 	perform_op.c \
 	complex_strategy.c \
-	bench.c
+	bench.c \
+	adaptive_strategy.c \
+	simple_strategy.c \
+	medium_strategy.c \
+	strategies_utils.c \
 
 OBJS = $(SRCS:.c=.o)
 

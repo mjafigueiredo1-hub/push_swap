@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   medium_strategy.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:27:30 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/19 09:53:02 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/19 12:07:34 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	chunck_count(int size)
+static int	chunck_count(int size)
 {
 	int	chunks;
 
@@ -24,7 +24,7 @@ int	chunck_count(int size)
 	return (chunks);
 }
 
-void	push_chunk_to_b(t_state *state, int min_rank, int max_rank)
+static void	push_chunk_to_b(t_state *state, int min_rank, int max_rank)
 {
 	int	to_push;
 
@@ -41,7 +41,7 @@ void	push_chunk_to_b(t_state *state, int min_rank, int max_rank)
 	}
 }
 
-void	put_rank_b_top(t_state *state, int rank_pos)
+static void	put_rank_b_top(t_state *state, int rank_pos)
 {
 	int	i;
 
@@ -64,7 +64,7 @@ void	put_rank_b_top(t_state *state, int rank_pos)
 	}
 }
 
-void	push_back_to_a(t_state *state)
+static void	push_back_to_a(t_state *state)
 {
 	int	rank;
 	int	rank_pos;
@@ -72,7 +72,7 @@ void	push_back_to_a(t_state *state)
 	while (state->b.size > 0)
 	{
 		rank = state->b.size - 1;
-		rank_pos = find_rank_pos(state->b, rank);
+		rank_pos = find_rank_pos(&state->b, rank);
 		put_rank_b_top(state, rank_pos);
 		perform_op(state, PA);
 	}

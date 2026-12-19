@@ -6,7 +6,7 @@
 /*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 11:59:33 by damuniz           #+#    #+#             */
-/*   Updated: 2026/12/13 17:49:09 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/19 12:48:13 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,21 @@ static void	print_desorder(t_state *stack)
 	ft_putstr_fd("%\n", 2);
 }
 
-static void	print_strategy(t_state *stack)
+static void	print_adaptive(t_state *stack)
 {
 	if (stack->used == SIMPLE)
+		ft_putstr_fd("[bench] strategy: Adaptive / O(n²)\n", 2);
+	else if (stack->used == MEDIUM)
+		ft_putstr_fd("[bench] strategy: Adaptive / O(n√n)\n", 2);
+	else if (stack->used == COMPLEX)
+		ft_putstr_fd("[bench] strategy: Adaptive / O(n log n)\n", 2);
+}
+
+static void	print_strategy(t_state *stack)
+{
+	if (stack->requested == ADAPTIVE)
+		print_adaptive(stack);
+	else if (stack->used == SIMPLE)
 		ft_putstr_fd("[bench] strategy: Simple / O(n²)\n", 2);
 	else if (stack->used == MEDIUM)
 		ft_putstr_fd("[bench] strategy: Medium / O(n√n)\n", 2);
@@ -82,7 +94,7 @@ void	bench(t_state *stack)
 	ft_bzero(op_count, sizeof(op_count));
 	current = stack->top;
 	total_ops = 0;
-	while(current)
+	while (current)
 	{
 		op_count[current->op]++;
 		current = current->next;
