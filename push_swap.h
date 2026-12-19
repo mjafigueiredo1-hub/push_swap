@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/19 10:42:33 by mde-alme         ###   ########.fr       */
+/*   Created: 2026/12/19 12:46:02 by castro            #+#    #+#             */
+/*   Updated: 2026/12/19 12:46:46 by castro           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ int				ft_parsing(int argc, char **argv,
 					int start_index, t_stack_specs *stack);
 void			stack_init(t_stack_specs *stack);
 t_stack_node	*stack_new_node(int value);
-void 			assign_ranks(t_stack_specs *a);
+void			assign_ranks(t_stack_specs *a);
 void			push_op(t_stack_specs *from, t_stack_specs *to);
 void			rotate_op(t_stack_specs *s);
 void			reverse_op(t_stack_specs *s);
@@ -106,18 +106,17 @@ int				parse_input(char *arg, t_stack_specs *stack);
 int				is_sorted(t_state *state);
 int				max_bits(int size);
 void			bit_i_pass(t_state *state, int bit_i);
+
+void			bench(t_state *stack);
+
+/* Strategy functions */
 void			lsd_radix_sort(t_state *state);
-void			stack_clear(t_stack_specs *stack);
-int				find_rank_pos(t_stack_specs stack, int rank);
-int				chunck_count(int size);
-void			push_chunk_to_b(t_state *state, int min_rank, int max_rank);
-void			put_rank_b_top(t_state *state, int rank_pos);
-void			push_back_to_a(t_state *state);
 void			chunk_sort(t_state *state);
-void			put_rank_a_top(t_state *state, int rank_pos);
 void			selection_sort(t_state *state);
-void			adaptive_strategy(t_state *state)
+int				find_rank_pos(t_stack_specs *stack, int rank);
+void			adaptive_strategy(t_state *state);
+int				is_sorted(t_state *state);
 
 // Funções para imprimir testes
-void	print_state(t_state *state);
+void			print_state(t_state *state);
 #endif
