@@ -6,7 +6,7 @@
 /*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:31 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/19 01:37:31 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/19 10:42:33 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,14 +108,15 @@ int				max_bits(int size);
 void			bit_i_pass(t_state *state, int bit_i);
 void			lsd_radix_sort(t_state *state);
 void			stack_clear(t_stack_specs *stack);
-int	            find_rank_pos(t_stack_specs stack, int rank);
-int	            chunck_count(int size);
-void	        push_chunk_to_b(t_state *state, int min_rank, int max_rank);
-void	        put_rank_b_top(t_state *state, int rank_pos);
-void	        push_back_to_a(t_state *state);
-void	        chunk_sort(t_state *state);
-void	        put_rank_a_top(t_state *state, int rank_pos);
-void	        selection_sort(t_state *state);
+int				find_rank_pos(t_stack_specs stack, int rank);
+int				chunck_count(int size);
+void			push_chunk_to_b(t_state *state, int min_rank, int max_rank);
+void			put_rank_b_top(t_state *state, int rank_pos);
+void			push_back_to_a(t_state *state);
+void			chunk_sort(t_state *state);
+void			put_rank_a_top(t_state *state, int rank_pos);
+void			selection_sort(t_state *state);
+void			adaptive_strategy(t_state *state)
 
 // Funções para imprimir testes
 void	print_state(t_state *state);

@@ -6,7 +6,7 @@
 /*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:27:30 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/19 01:26:25 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/19 09:53:02 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,7 @@ void	chunk_sort(t_state *state)
 	int	min_rank;
 	int	max_rank;
 
+	state->used = MEDIUM;
 	if (is_sorted(state))
 		return ;
 	a_size = state->a.size;
