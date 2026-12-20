@@ -6,13 +6,13 @@
 /*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:50:59 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/19 09:51:48 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/20 00:52:15 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	max_bits(int size)
+static int	max_bits(int size)
 {
 	int	max_rank;
 	int	max_bits;
@@ -26,7 +26,7 @@ int	max_bits(int size)
 	return (max_bits);
 }
 
-void	bit_i_pass(t_state *state, int bit_i)
+static void	bit_i_pass(t_state *state, int bit_i)
 {
 	int	a_size;
 	int	node_j;

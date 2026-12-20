@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   strategies_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 23:17:45 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/19 11:58:27 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/19 23:28:03 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,4 +46,26 @@ int	find_rank_pos(t_stack_specs *stack, int rank)
 		node_idx++;
 	}
 	return (-1);
+}
+void	put_rank_a_top(t_state *state, int rank_pos)
+{
+	int	i;
+
+	i = 0;
+	if (rank_pos <= (state->a.size) / 2)
+	{
+		while (i < rank_pos)
+		{
+			perform_op(state, RA);
+			i++;
+		}
+	}
+	else
+	{
+		while (i < state->a.size - rank_pos)
+		{
+			perform_op(state, RRA);
+			i++;
+		}
+	}
 }

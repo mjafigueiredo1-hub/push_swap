@@ -3,37 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   simple_strategy.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 23:39:59 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/12/19 12:06:49 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/19 23:28:08 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static void	put_rank_a_top(t_state *state, int rank_pos)
-{
-	int	i;
-
-	i = 0;
-	if (rank_pos <= (state->a.size) / 2)
-	{
-		while (i < rank_pos)
-		{
-			perform_op(state, RA);
-			i++;
-		}
-	}
-	else
-	{
-		while (i < state->a.size - rank_pos)
-		{
-			perform_op(state, RRA);
-			i++;
-		}
-	}
-}
 
 void	selection_sort(t_state *state)
 {
