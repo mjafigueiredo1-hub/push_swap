@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:34:07 by castro            #+#    #+#             */
-/*   Updated: 2026/12/19 12:43:01 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/19 18:52:41 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,9 +55,8 @@ int	main(int argc, char **argv)
 	assign_ranks(&state.a);
 	calculate_disorder(&state.a, &state);
 	execute_strategy(&state);
-	if (state.is_bench_sel == 0)
-		op_track_flush(&state);
-	else
+	op_track_flush(&state);
+	if (state.is_bench_sel == 1)
 		bench(&state);
 	state_clear(&state);
 	return (0);

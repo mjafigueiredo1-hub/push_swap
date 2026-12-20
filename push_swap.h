@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: castro <castro@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 12:46:02 by castro            #+#    #+#             */
-/*   Updated: 2026/12/19 12:46:46 by castro           ###   ########.fr       */
+/*   Updated: 2026/12/20 00:58:32 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,20 +20,20 @@
 
 typedef struct s_stack_node
 {
-	int					value; /*value given in command line*/
-	int					rank; /*position of value in the sorted list*/
-	struct s_stack_node	*previous; /*node above, towards top of stack*/
-	struct s_stack_node	*next; /*node bellow, towards bottom of stack*/
+	int					value;
+	int					rank;
+	struct s_stack_node	*previous;
+	struct s_stack_node	*next;
 }	t_stack_node;
 
 typedef struct s_stack_specs
 {
-	t_stack_node	*top; /*first node of a stack*/
-	t_stack_node	*bottom; /*last node of a stack*/
-	int				size; /*nr of nodes of a stack*/
+	t_stack_node	*top;
+	t_stack_node	*bottom;
+	int				size;
 }	t_stack_specs;
 
-typedef enum e_operation /*OP_count is automatically the nr of ops*/
+typedef enum e_operation
 {
 	SA,
 	SB,
@@ -49,16 +49,14 @@ typedef enum e_operation /*OP_count is automatically the nr of ops*/
 	OP_COUNT
 }	t_operation;
 
-/*operation sequence can be recorded. Op optimization can be done
-by canceling op pairs that can be combined into 1*/
 typedef struct s_ops_track
 {
 	t_operation			op;
-	struct s_ops_track	*previous; /*previous operation*/
-	struct s_ops_track	*next; /*next operation*/
+	struct s_ops_track	*previous;
+	struct s_ops_track	*next;
 }	t_ops_track;
 
-typedef enum e_strategy /*identifies a sorting strategy*/
+typedef enum e_strategy
 {
 	ADAPTIVE,
 	SIMPLE,
@@ -68,16 +66,14 @@ typedef enum e_strategy /*identifies a sorting strategy*/
 
 typedef struct s_state
 {
-	t_stack_specs	a; /*current specs of stack a*/
-	t_stack_specs	b; /*current specs of stack b*/
-	t_ops_track		*top; /*first operatio = first node of
-	the performed operations linked list*/
-	t_ops_track		*bottom; /*last operation = last node
-	of the performed operations linked list*/
-	t_strategy		used; /*strategy actually used for sorting*/
-	t_strategy		requested; /*strategy requested by user*/
-	int				is_bench_sel; /* 1 if --bench is given, 0 otherwise*/
-	double			disorder; /*computed before stacks are changed*/
+	t_stack_specs	a;
+	t_stack_specs	b;
+	t_ops_track		*top;
+	t_ops_track		*bottom;
+	t_strategy		used;
+	t_strategy		requested;
+	int				is_bench_sel;
+	double			disorder;
 }	t_state;
 
 int				parse_flags(char **argv, t_state *state);
@@ -103,20 +99,14 @@ char			*convert_op_name(t_operation op);
 void			state_clear(t_state *state);
 void			calculate_disorder(t_stack_specs *stack, t_state *state);
 int				parse_input(char *arg, t_stack_specs *stack);
-int				is_sorted(t_state *state);
-int				max_bits(int size);
-void			bit_i_pass(t_state *state, int bit_i);
-
 void			bench(t_state *stack);
-
-/* Strategy functions */
 void			lsd_radix_sort(t_state *state);
 void			chunk_sort(t_state *state);
 void			selection_sort(t_state *state);
 int				find_rank_pos(t_stack_specs *stack, int rank);
-void			adaptive_strategy(t_state *state);
+void			put_rank_a_top(t_state *state, int rank_pos);
 int				is_sorted(t_state *state);
+void			sort_small(t_state *state);
+void			adaptive_strategy(t_state *state);
 
-// Funções para imprimir testes
-void			print_state(t_state *state);
 #endif
